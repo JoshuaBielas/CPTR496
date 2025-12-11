@@ -88,7 +88,7 @@ def search_embeddings(search_term, top_k=5):
         
         # Boost similarity if search term matches course code (exact or partial)
         if search_term.upper() in doc.get('course_code', '').upper():
-            similarity = max(similarity, 0.95)  # Give high boost for code match
+            similarity = max(similarity, 0.95)
         
         results.append({
             'course_code': doc.get('course_code', 'Unknown'),

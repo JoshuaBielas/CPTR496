@@ -39,7 +39,7 @@ for course_code, course_title, description in matches:
     course_data.append({
         'code': course_code.strip(),
         'title': course_title.strip(),
-        'description': description,  # Store first 500 chars
+        'description': description,
         'prerequisite': prerequisite
     })
 
@@ -78,7 +78,6 @@ for course, tokens in zip(course_data, tokenized_texts):
     page_embeddings[course_key] = get_page_vector(tokens, model)
 
 
-# Save embeddings for later use
 # Connect to local MongoDB
 MONGODB_URI = "mongodb://localhost:27017"
 
